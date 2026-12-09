@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models https://axelor.com/xml/ns/domain-models/domain-models_8.2.xsd">
+
+  <module name="khaliques" package="com.khaliques.crm.db"/>
+
+  <entity name="Property">
+    <string name="code" title="Reference" required="true" unique="true"/>
+    <string name="name" title="Name" namecolumn="true" required="true"/>
+    <many-to-one name="customer" ref="com.axelor.apps.base.db.Partner" title="Customer" required="true"/>
+    <many-to-one name="company" ref="com.axelor.apps.base.db.Company" title="Company"/>
+    <many-to-one name="assignedTo" ref="com.axelor.auth.db.User" title="Assigned to"/>
+    <many-to-one name="team" ref="com.axelor.team.db.Team" title="Team"/>
+
+    <enum name="propertyType" ref="PropertyType" title="Property type"/>
+    <string name="location" title="Location"/>
+    <decimal name="propertyValue" title="Property value" scale="2"/>
+
+    <date name="purchaseDate" title="Purchase date"/>
+    <date name="constructionStartDate" title="Construction start"/>
+    <date name="midBuildDate" title="Mid-build date"/>
+    <date name="expectedCompletionDate" title="Expected completion date"/>
+    <date name="handoverDate" title="Handover date"/>
+
+    <enum name="constructionStatus" ref="ConstructionStatus" title="Status" default="PURCHASED"/>
+    <enum name="interestLevel" ref="InterestLevel" title="Interest level"/>
+    <boolean name="stage2FollowUp" title="Stage 2 follow-up"/>
+
+    <many-to-one name="project" ref="com.axelor.apps.project.db.Project" title="Operational project"/>
+    <string name="notes" title="Notes" multiline="true" large="true"/>
+
+    <finder-method name="findByCode" using="code"/>
+  </entity>
+
+  <enum name="PropertyType">
+    <item name="LAND" title="Land"/>
+    <item name="DETACHED" title="Detached house"/>
+    <item name="TERRACE" title="Terraced house"/>
+    <item name="APARTMENT" title="Apartment"/>
+    <item name="COMMERCIAL" title="Commercial"/>
+  </enum>
+
+  <enum name="ConstructionStatus">
+    <item name="PURCHASED" title="Purchased"/>
+    <item name="UNDER_CONSTRUCTION" title="Under construction"/>
+    <item name="MID_BUILD" title="Mid-build"/>
+    <item name="NEARING_HANDOVER" title="Nearing handover"/>
+    <item name="HANDED_OVER" title="Handed over"/>
+  </enum>
+
+  <enum name="InterestLevel">
+    <item name="LOW" title="Low"/>
+    <item name="MEDIUM" title="Medium"/>
+    <item name="HIGH" title="High"/>
+  </enum>
+
+</domain-models>

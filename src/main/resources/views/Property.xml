@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views https://axelor.com/xml/ns/object-views/object-views_8.2.xsd">
+
+  <grid name="property-grid" title="Properties" model="com.khaliques.crm.db.Property" orderBy="code">
+    <field name="code"/>
+    <field name="name"/>
+    <field name="customer"/>
+    <field name="propertyType"/>
+    <field name="location"/>
+    <field name="constructionStatus"/>
+    <field name="handoverDate"/>
+    <field name="assignedTo"/>
+  </grid>
+
+  <form name="property-form" title="Property" model="com.khaliques.crm.db.Property" width="large">
+    <panel name="main" title="Property">
+      <field name="code" colSpan="3" required="true"/>
+      <field name="name" colSpan="5" required="true"/>
+      <field name="customer" colSpan="4" required="true"/>
+      <field name="propertyType" colSpan="3"/>
+      <field name="location" colSpan="5"/>
+      <field name="propertyValue" colSpan="4"/>
+      <field name="constructionStatus" colSpan="3"/>
+      <field name="interestLevel" colSpan="3"/>
+      <field name="assignedTo" colSpan="3"/>
+      <field name="team" colSpan="3"/>
+    </panel>
+
+    <panel name="milestones" title="Milestones">
+      <field name="purchaseDate" colSpan="4"/>
+      <field name="constructionStartDate" colSpan="4"/>
+      <field name="midBuildDate" colSpan="4"/>
+      <field name="expectedCompletionDate" colSpan="4"/>
+      <field name="handoverDate" colSpan="4"/>
+      <field name="stage2FollowUp" colSpan="4"/>
+    </panel>
+
+    <panel name="other" title="Other">
+      <field name="company" colSpan="4"/>
+      <field name="project" colSpan="4"/>
+      <field name="notes" colSpan="12"/>
+    </panel>
+  </form>
+
+  <action-view name="property.all" title="Properties" model="com.khaliques.crm.db.Property">
+    <view type="grid" name="property-grid"/>
+    <view type="form" name="property-form"/>
+  </action-view>
+
+  <menuitem name="khaliques-root" title="Khaliques" order="-1950" icon="buildings"/>
+  <menuitem name="khaliques-property" parent="khaliques-root" title="Properties" action="property.all" icon="house" order="100"/>
+
+</object-views>

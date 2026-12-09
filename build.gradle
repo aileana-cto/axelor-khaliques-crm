@@ -1,0 +1,14 @@
+plugins {
+  id 'com.axelor.app'
+}
+
+axelor {
+  title "Axelor :: Khaliques CRM"
+  description "Khaliques Group property register and cross-sell automation"
+}
+
+dependencies {
+  api project(":modules:axelor-base")
+  api project(":modules:axelor-crm")
+  api project(":modules:axelor-project")
+}
