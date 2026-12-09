@@ -15,7 +15,7 @@
 
     <enum name="propertyType" ref="PropertyType" title="Property type"/>
     <string name="location" title="Location"/>
-    <decimal name="propertyValue" title="Property value" scale="2"/>
+    <decimal name="propertyValue" title="Property value" precision="18" scale="2"/>
 
     <date name="purchaseDate" title="Purchase date"/>
     <date name="constructionStartDate" title="Construction start"/>
