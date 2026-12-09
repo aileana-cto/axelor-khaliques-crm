@@ -27,18 +27,47 @@
     </panel>
   </form>
 
-  <action-record name="action-kpi-compute" model="com.khaliques.crm.db.KpiSnapshot">
-    <field name="designOfferedPct" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).designOfferedPct()"/>
-    <field name="consultationConversionPct" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).consultationConversionPct()"/>
-    <field name="energyAttachPct" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).energyAttachPct()"/>
-    <field name="avgCompaniesPerClient" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).avgCompaniesPerClient()"/>
-    <field name="propertyCount" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).propertyCount()"/>
-    <field name="clientCount" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).clientCount()"/>
-    <field name="designOfferCount" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).designOfferCount()"/>
-    <field name="bookedCount" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).bookedCount()"/>
-    <field name="energyCount" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).energyCount()"/>
-    <field name="scope" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).scope()"/>
-  </action-record>
+  <action-script name="action-kpi-compute" model="com.khaliques.crm.db.KpiSnapshot">
+    <script language="groovy" transactional="true"><![CDATA[
+    def props = __repo__(com.khaliques.crm.db.Property).all().filter("self.customer IS NOT NULL").fetch()
+    def clients = props.collect { it.customer.id }.unique()
+    def opps = __repo__(com.axelor.apps.crm.db.Opportunity).all().filter("self.partner IS NOT NULL").fetch()
+
+    def uas = opps.findAll { it.company != null && it.company.code == 'KUA' }
+    def sqe = opps.findAll { it.company != null && it.company.code == 'SQE' }
+    def bookedStatuses = ['Consultation booked', 'Quote sent', 'Won']
+    def booked = uas.findAll { it.opportunityStatus != null && bookedStatuses.contains(it.opportunityStatus.name) }
+
+    def offeredClients = uas.findAll { clients.contains(it.partner.id) }.collect { it.partner.id }.unique()
+    def energyClients = sqe.findAll { it.opportunityStatus == null || it.opportunityStatus.name != 'Lost' }
+                           .findAll { clients.contains(it.partner.id) }
+                           .collect { it.partner.id }.unique()
+
+    def pct = { part, total ->
+      total ? new java.math.BigDecimal((part * 100.0d / total).round(1).toString()) : java.math.BigDecimal.ZERO
+    }
+    def avg = { values ->
+      values ? new java.math.BigDecimal((values.sum() / (double) values.size()).round(2).toString()) : java.math.BigDecimal.ZERO
+    }
+
+    def companyCounts = clients.collect { cid ->
+      def codes = ['KGL'] as Set
+      opps.findAll { it.partner != null && it.partner.id == cid && it.company != null }.each { codes << it.company.code }
+      codes.size()
+    }
+
+    $record.propertyCount = props.size()
+    $record.clientCount = clients.size()
+    $record.designOfferCount = offeredClients.size()
+    $record.bookedCount = booked.size()
+    $record.energyCount = energyClients.size()
+    $record.designOfferedPct = pct(offeredClients.size(), clients.size())
+    $record.consultationConversionPct = pct(booked.size(), uas.size())
+    $record.energyAttachPct = pct(energyClients.size(), clients.size())
+    $record.avgCompaniesPerClient = avg(companyCounts)
+    $record.scope = "${props.size()} properties · ${clients.size()} clients in the register"
+    ]]></script>
+  </action-script>
 
   <action-view name="kpi.all" title="Cross-sell KPIs" model="com.khaliques.crm.db.KpiSnapshot">
     <view type="form" name="kpi-form"/>
