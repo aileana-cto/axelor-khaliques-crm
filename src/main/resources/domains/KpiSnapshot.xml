@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<domain-models xmlns="http://axelor.com/xml/ns/domain-models"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/domain-models https://axelor.com/xml/ns/domain-models/domain-models_8.2.xsd">
+
+  <module name="khaliques" package="com.khaliques.crm.db"/>
+
+  <entity name="KpiSnapshot">
+    <string name="scope" title="Scope"/>
+    <decimal name="designOfferedPct" title="% of construction clients offered a design consultation" scale="1"/>
+    <decimal name="consultationConversionPct" title="% of offers converted to a booked consultation" scale="1"/>
+    <decimal name="energyAttachPct" title="% of construction clients with a Squid Energy solution" scale="1"/>
+    <decimal name="avgCompaniesPerClient" title="Average Group companies per client" scale="2"/>
+
+    <integer name="propertyCount" title="Properties in the register"/>
+    <integer name="clientCount" title="Clients in the register"/>
+    <integer name="designOfferCount" title="Design offers raised"/>
+    <integer name="bookedCount" title="Consultations booked"/>
+    <integer name="energyCount" title="Energy clients"/>
+  </entity>
+
+</domain-models>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<object-views xmlns="http://axelor.com/xml/ns/object-views"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://axelor.com/xml/ns/object-views https://axelor.com/xml/ns/object-views/object-views_8.2.xsd">
+
+  <form name="kpi-form" title="Cross-sell KPIs" model="com.khaliques.crm.db.KpiSnapshot"
+    canSave="false" onNew="action-kpi-compute">
+
+    <toolbar>
+      <button name="refresh" title="Refresh" onClick="action-kpi-compute" icon="arrow-clockwise"/>
+    </toolbar>
+
+    <panel name="kpis" title="Cross-sell performance" colSpan="12">
+      <field name="designOfferedPct" colSpan="6" readonly="true"/>
+      <field name="consultationConversionPct" colSpan="6" readonly="true"/>
+      <field name="energyAttachPct" colSpan="6" readonly="true"/>
+      <field name="avgCompaniesPerClient" colSpan="6" readonly="true"/>
+    </panel>
+
+    <panel name="activity" title="Activity" colSpan="12">
+      <field name="propertyCount" colSpan="3" readonly="true"/>
+      <field name="clientCount" colSpan="3" readonly="true"/>
+      <field name="designOfferCount" colSpan="3" readonly="true"/>
+      <field name="bookedCount" colSpan="3" readonly="true"/>
+      <field name="energyCount" colSpan="3" readonly="true"/>
+      <field name="scope" colSpan="9" readonly="true"/>
+    </panel>
+  </form>
+
+  <action-record name="action-kpi-compute" model="com.khaliques.crm.db.KpiSnapshot">
+    <field name="designOfferedPct" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).designOfferedPct()"/>
+    <field name="consultationConversionPct" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).consultationConversionPct()"/>
+    <field name="energyAttachPct" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).energyAttachPct()"/>
+    <field name="avgCompaniesPerClient" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).avgCompaniesPerClient()"/>
+    <field name="propertyCount" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).propertyCount()"/>
+    <field name="clientCount" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).clientCount()"/>
+    <field name="designOfferCount" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).designOfferCount()"/>
+    <field name="bookedCount" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).bookedCount()"/>
+    <field name="energyCount" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).energyCount()"/>
+    <field name="scope" expr="eval: com.axelor.inject.Beans.get(com.khaliques.crm.service.KpiService).scope()"/>
+  </action-record>
+
+  <action-view name="kpi.all" title="Cross-sell KPIs" model="com.khaliques.crm.db.KpiSnapshot">
+    <view type="form" name="kpi-form"/>
+  </action-view>
+
+  <menuitem name="khaliques-kpi" parent="khaliques-root" title="Cross-sell KPIs"
+    action="kpi.all" icon="bar-chart" order="200"/>
+
+</object-views>
